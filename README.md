@@ -1,4 +1,4 @@
-# Dukkanak (دكانتك) – cloud + offline version
+# Dukkanak (دكانك) – cloud + offline version
 
 Arabic (RTL) shop app: sales, debts notebook, inventory, monthly report.
 This version adds: persistent login, one account on many devices, cloud database (Supabase free plan),
