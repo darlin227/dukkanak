@@ -1,0 +1,6 @@
+{
+  "name": "دكانتك",
+  "description": "منظومة مهنية متكاملة لإدارة الدكاكين والمتاجر: تسجيل المبيعات السريعة، دفتر الديون، تتبع المخزون، والتقارير الشهرية، مع دعم حسابات مستقلة بكلمة مرور لكل دكانة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
