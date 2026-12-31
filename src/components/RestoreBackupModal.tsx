@@ -47,12 +47,12 @@ export const RestoreBackupModal: React.FC<RestoreBackupModalProps> = ({ products
       try {
         const doc = new DOMParser().parseFromString(text, 'application/xml');
         if (doc.querySelector('parsererror')) throw new Error('invalid workbook');
-        const sheets = Array.from(doc.querySelectorAll('Worksheet'));
+        const sheets = Array.from(doc.getElementsByTagName('Worksheet'));
         const rowsFor = (name: string) => {
           const sheet = sheets.find((s) => s.getAttribute('ss:Name') === name || s.getAttribute('Name') === name);
           if (!sheet) return [];
-          return Array.from(sheet.querySelectorAll('Row')).map((row) =>
-            Array.from(row.querySelectorAll('Cell Data')).map((cell) => cell.textContent || '')
+          return Array.from(sheet.getElementsByTagName('Row')).map((row) =>
+            Array.from(row.getElementsByTagName('Cell')).map((cell) => cell.getElementsByTagName('Data')[0]?.textContent || '')
           );
         };
         const productsRows = rowsFor('المنتجات');
