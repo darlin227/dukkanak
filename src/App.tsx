@@ -374,12 +374,12 @@ export default function App() {
     };
     const workbook = [
       { name: 'المنتجات', rows: [
-        ['اسم المنتج','التصنيف','سعر البيع','تكلفة الوحدة','الكمية','حد التنبيه','الباركود','الوحدة'],
-        ...products.map(p => [p.name,p.category,p.price,p.costPrice,p.quantity,p.minQuantityAlert,p.barcode || '',p.unit])
+        ['معرّف المنتج','اسم المنتج','التصنيف','سعر البيع','تكلفة الوحدة','الكمية','حد التنبيه','الباركود','الوحدة'],
+        ...products.map(p => [p.id,p.name,p.category,p.price,p.costPrice,p.quantity,p.minQuantityAlert,p.barcode || '',p.unit])
       ]},
       { name: 'الزبائن والديون', rows: [
-        ['اسم الزبون','الهاتف','إجمالي الدين','ملاحظات'],
-        ...debts.map(d => [d.name,d.phone,d.totalDebt,d.notes || ''])
+        ['معرّف الزبون','اسم الزبون','الهاتف','إجمالي الدين','ملاحظات'],
+        ...debts.map(d => [d.id,d.name,d.phone,d.totalDebt,d.notes || ''])
       ]},
       { name: 'المبيعات', rows: [
         ['رقم الفاتورة','التاريخ','الوقت','المنتجات والكميات','الإجمالي','نوع الدفع','الزبون','الحالة','ملاحظات'],
