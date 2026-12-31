@@ -121,7 +121,8 @@ export default function App() {
   // Shop data: cloud + on-device copy + queue of offline changes
   // --------------------------------------------------------------------------
   const shop = useShop(authState === 'signed_in' && user ? user.id : null);
-  const { products, debts, sales, settings, purchases } = shop.state;
+  const { products, debts, sales, settings } = shop.state;
+  const purchases = shop.state.purchases ?? [];
 
   // Every user action goes through here. It is rejected (with a clear Arabic message) if start-up is not finished
   // or if the device could not store the operation, so nothing is ever silently lost.
