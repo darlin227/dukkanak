@@ -27,6 +27,13 @@ export default function App() {
   // Authentication (Supabase Auth, session is kept on the device until logout)
   // --------------------------------------------------------------------------
   const [authState, setAuthState] = useState<AuthState>('loading');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('dukkanak-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
+  });
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try { localStorage.setItem('dukkanak-theme', theme); } catch { /* storage may be unavailable */ }
+  }, [theme]);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [isOnline, setIsOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
   // Settings of a brand-new shop, saved as soon as the shop data engine is ready.
@@ -466,7 +473,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100/90 text-slate-800 flex flex-col font-sans">
+    <div className="min-h-screen flex flex-col font-sans transition-colors duration-200" style={{ backgroundColor: "var(--app-bg)", color: "var(--ink)" }}>
       
       {/* Top Header with Shop Name, Privacy Badge & 4 Pages Navigation */}
       <Header
