@@ -168,7 +168,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   required
                   value={loginUsername}
                   onChange={(e) => setLoginUsername(e.target.value)}
-                  placeholder="مثال: salehin_shop"
                   className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -185,7 +184,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   required
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="••••••••"
                   className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -227,7 +225,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 required
                 value={regShopName}
                 onChange={(e) => setRegShopName(e.target.value)}
-                placeholder="مثال: دكانة حي الصالحين، بقالة النور..."
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
@@ -242,7 +239,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   required
                   value={regUsername}
                   onChange={(e) => setRegUsername(e.target.value.replace(/\s+/g, '_'))}
-                  placeholder="shop_owner"
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none text-left dir-ltr"
                 />
               </div>
@@ -256,7 +252,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   required
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
-                  placeholder="••••••••"
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -271,7 +266,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="text"
                   value={regCurrency}
                   onChange={(e) => setRegCurrency(e.target.value)}
-                  placeholder="د.ج، ر.س، $..."
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -284,7 +278,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="tel"
                   value={regPhone}
                   onChange={(e) => setRegPhone(e.target.value)}
-                  placeholder="05XXXXXXXX"
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none text-left dir-ltr"
                 />
               </div>
@@ -298,7 +291,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type="text"
                 value={regAddress}
                 onChange={(e) => setRegAddress(e.target.value)}
-                placeholder="حي الصالحين - الشارع الرئيسي"
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
