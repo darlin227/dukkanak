@@ -42,7 +42,36 @@ export const RestoreBackupModal: React.FC<RestoreBackupModalProps> = ({ products
       return;
     }
     const text = await file.text();
-    const res = parseBackup(text, existing);
+    let backupText = text;
+    if (file.name.toLowerCase().endsWith('.xls') || text.includes('<Workbook')) {
+      try {
+        const doc = new DOMParser().parseFromString(text, 'application/xml');
+        if (doc.querySelector('parsererror')) throw new Error('invalid workbook');
+        const sheets = Array.from(doc.querySelectorAll('Worksheet'));
+        const rowsFor = (name: string) => {
+          const sheet = sheets.find((s) => s.getAttribute('ss:Name') === name || s.getAttribute('Name') === name);
+          if (!sheet) return [];
+          return Array.from(sheet.querySelectorAll('Row')).map((row) =>
+            Array.from(row.querySelectorAll('Cell Data')).map((cell) => cell.textContent || '')
+          );
+        };
+        const productsRows = rowsFor('المنتجات');
+        const debtsRows = rowsFor('الزبائن والديون');
+        const products = productsRows.slice(1).filter((r) => r.length >= 9).map((r) => ({
+          id: r[0], name: r[1], category: r[2], price: Number(r[3]), costPrice: Number(r[4]),
+          quantity: Number(r[5]), minQuantityAlert: Number(r[6]), barcode: r[7] || undefined, unit: r[8],
+        }));
+        const debts = debtsRows.slice(1).filter((r) => r.length >= 5).map((r) => ({
+          id: r[0], name: r[1], phone: r[2], totalDebt: Number(r[3]), notes: r[4] || undefined,
+        }));
+        if (products.length === 0 && debts.length === 0) throw new Error('empty workbook');
+        backupText = JSON.stringify({ products, debts });
+      } catch {
+        setError('تعذر قراءة ملف Excel. تأكد أنه نسخة احتياطية صادرة من دكانك.');
+        return;
+      }
+    }
+    const res = parseBackup(backupText, existing);
     if (!res.ok) setError(res.error);
     else setPlan(res.plan);
   };
@@ -102,12 +131,12 @@ export const RestoreBackupModal: React.FC<RestoreBackupModalProps> = ({ products
             className="w-full px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-200 transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
-            <span>{fileName ? `الملف: ${fileName} (اختيار ملف آخر)` : 'اختيار ملف النسخة الاحتياطية (JSON)'}</span>
+            <span>{fileName ? `الملف: ${fileName} (اختيار ملف آخر)` : 'اختيار ملف النسخة الاحتياطية (Excel أو JSON)'}</span>
           </button>
           <input
             ref={fileRef}
             type="file"
-            accept="application/json,.json"
+            accept=".xls,.xml,.json,application/json,application/vnd.ms-excel"
             className="hidden"
             onChange={(e) => {
               void handleFile(e.target.files?.[0]);
