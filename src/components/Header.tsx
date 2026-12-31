@@ -43,11 +43,8 @@ export const Header: React.FC<HeaderProps> = ({
             <img src="/logo.svg" alt="شعار دكانك" className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl shadow-sm" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-100">
-                  دكانتك
-                </span>
                 <h1 className="text-base sm:text-xl font-black tracking-tight text-slate-900">
-                  {settings.shopName || 'دكانتك'}
+                  {settings.shopName || 'دكانك'}
                 </h1>
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-100">
                   <ShieldCheck className="w-3 h-3 text-emerald-700" />
