@@ -372,6 +372,10 @@ export default function App() {
         ['معرّف الزبون','اسم الزبون','الهاتف','إجمالي الدين','ملاحظات'],
         ...debts.map(d => [d.id,d.name,d.phone,d.totalDebt,d.notes || ''])
       ]},
+      { name: 'حركات الديون', rows: [
+        ['الزبون','التاريخ','الوقت','نوع الحركة','المبلغ','المدفوع','المتبقي بعد الحركة','ملاحظات'],
+        ...debts.flatMap(d => d.transactions.map(tx => [d.name,tx.createdAt ? new Date(tx.createdAt).toLocaleDateString('en-GB') : tx.date,tx.createdAt ? new Date(tx.createdAt).toLocaleTimeString('en-GB') : '',tx.type,tx.amount,tx.paidAmount || 0,tx.remainingAfter,tx.note || '']))
+      ]},
       { name: 'المبيعات', rows: [
         ['رقم الفاتورة','التاريخ','الوقت','المنتجات والكميات','الإجمالي','نوع الدفع','الزبون','الحالة','ملاحظات'],
         ...sales.map(s => [s.invoiceNumber,new Date(s.timestamp).toLocaleDateString('en-GB'),new Date(s.timestamp).toLocaleTimeString('en-GB'),s.items.map(i => `${i.productName} × ${i.quantity}`).join('، '),s.totalAmount,s.paymentType === 'cash' ? 'نقدي' : 'دين',s.customerName || '',s.status || 'active',s.notes || ''])
