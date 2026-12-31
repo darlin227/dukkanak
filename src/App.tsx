@@ -121,7 +121,7 @@ export default function App() {
   // Shop data: cloud + on-device copy + queue of offline changes
   // --------------------------------------------------------------------------
   const shop = useShop(authState === 'signed_in' && user ? user.id : null);
-  const { products, debts, sales, settings } = shop.state;
+  const { products, debts, sales, settings, purchases } = shop.state;
 
   // Every user action goes through here. It is rejected (with a clear Arabic message) if start-up is not finished
   // or if the device could not store the operation, so nothing is ever silently lost.
@@ -311,7 +311,7 @@ export default function App() {
     void send(
       makeOp({
         type: 'purchase_create',
-        purchase: { id: newId(), productId: p.id, productName: p.name, quantity: data.quantity, costPrice: data.costPrice, note: data.note },
+        purchase: { id: newId(), productId: p.id, productName: p.name, quantity: data.quantity, costPrice: data.costPrice, note: data.note, timestamp: new Date().toISOString() },
       })
     );
   };
@@ -370,15 +370,38 @@ export default function App() {
       products,
       debts,
       sales,
+      purchases,
     };
-    const blob = new Blob([JSON.stringify(backupData, null, 2)], {
-      type: 'application/json',
-    });
+    const workbook = [
+      { name: 'المنتجات', rows: [
+        ['اسم المنتج','التصنيف','سعر البيع','تكلفة الوحدة','الكمية','حد التنبيه','الباركود','الوحدة'],
+        ...products.map(p => [p.name,p.category,p.price,p.costPrice,p.quantity,p.minQuantityAlert,p.barcode || '',p.unit])
+      ]},
+      { name: 'الزبائن والديون', rows: [
+        ['اسم الزبون','الهاتف','إجمالي الدين','ملاحظات'],
+        ...debts.map(d => [d.name,d.phone,d.totalDebt,d.notes || ''])
+      ]},
+      { name: 'المبيعات', rows: [
+        ['رقم الفاتورة','التاريخ','الوقت','المنتجات والكميات','الإجمالي','نوع الدفع','الزبون','الحالة','ملاحظات'],
+        ...sales.map(s => [s.invoiceNumber,new Date(s.timestamp).toLocaleDateString('en-GB'),new Date(s.timestamp).toLocaleTimeString('en-GB'),s.items.map(i => `${i.productName} × ${i.quantity}`).join('، '),s.totalAmount,s.paymentType === 'cash' ? 'نقدي' : 'دين',s.customerName || '',s.status || 'active',s.notes || ''])
+      ]},
+      { name: 'المشتريات', rows: [
+        ['المنتج','التاريخ','الوقت','الكمية','تكلفة الوحدة','إجمالي الشراء','ملاحظات'],
+        ...purchases.map(p => [p.productName,p.timestamp ? new Date(p.timestamp).toLocaleDateString('en-GB') : '',p.timestamp ? new Date(p.timestamp).toLocaleTimeString('en-GB') : '',p.quantity,p.costPrice,p.quantity*p.costPrice,p.note || ''])
+      ]},
+      { name: 'بيانات الدكان', rows: [
+        ['اسم الدكان','العملة','الهاتف','العنوان'],[settings.shopName,settings.currency,settings.phone,settings.address]
+      ]}
+    ];
+    const esc = (v: unknown) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');
+    const sheets = workbook.map(sheet => `<Worksheet ss:Name="${esc(sheet.name)}"><Table>${sheet.rows.map(row => `<Row>${row.map(value => `<Cell><Data ss:Type="${typeof value === 'number' ? 'Number' : 'String'}">${esc(value)}</Data></Cell>`).join('')}</Row>`).join('')}</Table></Worksheet>`).join('');
+    const excelXml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${sheets}</Workbook>`;
+    const blob = new Blob([excelXml], { type: 'application/vnd.ms-excel;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
     const cleanName = (settings.shopName || 'shop').replace(/\s+/g, '_');
-    link.download = `dokkan_${cleanName}_backup_${new Date().toISOString().split('T')[0]}.json`;
+    link.download = `dokkan_${cleanName}_backup_${new Date().toISOString().split('T')[0]}.xls`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
