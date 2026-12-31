@@ -60,3 +60,28 @@
     margin: 10mm 12mm;
   }
 }
+
+
+/* Dukkanak visual refresh: calm blue-gray palette and accessible contrast */
+:root { color-scheme: light; --app-bg:#f3f6f8; --surface:#ffffff; --surface-muted:#edf2f5; --ink:#243746; --muted:#637482; --line:#dce5ea; --accent:#356b82; --accent-strong:#28566c; }
+html { background:var(--app-bg); }
+body { background:var(--app-bg); color:var(--ink); font-family:'Cairo',Tahoma,Arial,sans-serif; }
+button,input,select,textarea { font-family:inherit; }
+button { transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease; }
+input,select,textarea { color:var(--ink); }
+input:focus,select:focus,textarea:focus { outline:none; border-color:var(--accent)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)!important; }
+#app-header { background:color-mix(in srgb,var(--surface) 94%,transparent)!important; border-color:var(--line)!important; color:var(--ink)!important; }
+#app-header nav button[aria-current="page"], #app-header nav button.active { background:var(--accent)!important; color:#fff!important; }
+#app-header nav button { font-weight:700; }
+html.dark { color-scheme:dark; --app-bg:#151e27; --surface:#202c37; --surface-muted:#293744; --ink:#e7eef3; --muted:#a9bac6; --line:#394957; --accent:#78aabd; --accent-strong:#9bc6d5; }
+html.dark body { background:var(--app-bg); color:var(--ink); }
+html.dark #app-header { background:rgba(32,44,55,.96)!important; border-color:var(--line)!important; color:var(--ink)!important; }
+html.dark .bg-white, html.dark .bg-white\/95 { background-color:var(--surface)!important; }
+html.dark .bg-slate-50, html.dark .bg-slate-100, html.dark .bg-slate-100\/90 { background-color:var(--surface-muted)!important; }
+html.dark .text-slate-900, html.dark .text-slate-800, html.dark .text-slate-700 { color:var(--ink)!important; }
+html.dark .text-slate-600, html.dark .text-slate-500, html.dark .text-slate-400 { color:var(--muted)!important; }
+html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-300 { border-color:var(--line)!important; }
+html.dark input, html.dark select, html.dark textarea { background-color:#17232d!important; color:var(--ink)!important; border-color:var(--line)!important; }
+html.dark input::placeholder, html.dark textarea::placeholder { color:#91a4b2!important; }
+html.dark button.bg-slate-100, html.dark button.bg-slate-50 { background-color:var(--surface-muted)!important; color:var(--ink)!important; }
+html.dark .shadow-sm, html.dark .shadow-md { box-shadow:0 2px 12px rgba(0,0,0,.18)!important; }
