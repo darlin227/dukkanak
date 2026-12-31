@@ -172,8 +172,9 @@ export function applyOp(state: ShopState, op: Op): ShopState {
         costPrice: pu.costPrice > 0 ? pu.costPrice : p.costPrice,
         updatedAt: op.ts,
       }));
-      if (updated === state || state.purchases.some((item) => item.id === pu.id)) return updated;
-      return { ...updated, purchases: [{ ...pu, timestamp: op.ts }, ...updated.purchases] };
+      const purchases = state.purchases ?? [];
+      if (updated === state || purchases.some((item) => item.id === pu.id)) return { ...updated, purchases };
+      return { ...updated, purchases: [{ ...pu, timestamp: op.ts }, ...purchases] };
     }
 
     case 'sale_create': {
