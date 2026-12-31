@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Package, BookOpen, Settings, PenLine, FileText, LogOut, ShieldCheck, Share2 } from 'lucide-react';
+import { ShoppingCart, Package, BookOpen, Settings, PenLine, FileText, LogOut, Share2 } from 'lucide-react';
 import { ActiveTab, ShopSettings, ShopAccount } from '../types';
 import { ConnectionBadge } from './ConnectionBadge';
 import { SyncStatus } from '../lib/syncEngine';
@@ -48,15 +48,13 @@ export const Header: React.FC<HeaderProps> = ({
                 <h1 className="text-base sm:text-xl font-black tracking-tight text-slate-900">
                   {settings.shopName || 'دكانك'}
                 </h1>
-                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-100">
-                  <ShieldCheck className="w-3 h-3 text-emerald-700" />
-                  <span>محمي ومستقل</span>
-                </span>
+
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-500 font-medium flex items-center gap-1.5">
-                <span>المستخدم: <strong className="text-slate-700">{currentAccount?.username || 'مدير الدكان'}</strong></span>
-                {settings.phone && <span>• {settings.phone}</span>}
-              </p>
+              <div className="inline-flex items-center gap-3 mt-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] sm:text-xs text-slate-600">
+                <span>المستخدم: <strong className="text-slate-800">{currentAccount?.username || 'مدير الدكان'}</strong></span>
+                <span className="h-3.5 w-px bg-slate-200" />
+                <time className="font-semibold tabular-nums text-slate-700" dir="ltr">{new Date().toLocaleDateString('en-GB')}</time>
+              </div>
               <div className="mt-1">
                 <ConnectionBadge status={syncStatus} pending={pendingCount} onClick={onSyncNow} />
               </div>
