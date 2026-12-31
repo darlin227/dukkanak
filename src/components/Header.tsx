@@ -85,11 +85,11 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setActiveTab('record_sale')}
             className={`px-4 sm:px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-2 transition-all shrink-0 ${
               activeTab === 'record_sale'
-                ? 'bg-emerald-700 text-white shadow-sm'
+                ? 'bg-[#356b82] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            <PenLine className="w-4 h-4 text-emerald-300" />
+            <PenLine className="w-4 h-4 text-white/80" />
             <span>تسجيل المبيعات (البيع)</span>
           </button>
 
@@ -99,11 +99,11 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setActiveTab('debts')}
             className={`px-4 sm:px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-2 transition-all shrink-0 ${
               activeTab === 'debts'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-950/20 ring-2 ring-emerald-500/50'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                ? 'bg-[#356b82] text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            <BookOpen className="w-4 h-4 text-rose-300" />
+            <BookOpen className="w-4 h-4 text-[#b76b79]" />
             <span>دفتر الديون</span>
             {totalDebtsCount > 0 && (
               <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">
@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
           >
-            <Package className="w-4 h-4 text-sky-300" />
+            <Package className="w-4 h-4 text-[#5c91a8]" />
             <span>المخزون والبضائع</span>
             {lowStockCount > 0 && (
               <span className="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black">
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
           >
-            <FileText className="w-4 h-4 text-indigo-300" />
+            <FileText className="w-4 h-4 text-[#8294c0]" />
             <span>التقرير الشهري (PDF)</span>
           </button>
 
