@@ -480,6 +480,8 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         settings={settings}
+        theme={theme}
+        onThemeChange={setTheme}
         currentAccount={activeAccount}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onLogout={handleLogout}
@@ -594,6 +596,8 @@ export default function App() {
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
         settings={settings}
+        theme={theme}
+        onThemeChange={setTheme}
         currentAccount={activeAccount}
         onSaveSettings={handleSaveSettings}
         onUpdatePassword={handleUpdatePassword}
