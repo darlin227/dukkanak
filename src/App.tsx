@@ -362,16 +362,6 @@ export default function App() {
   // Backup (download only: the real data lives in the cloud and on every device)
   // --------------------------------------------------------------------------
   const handleExportBackup = () => {
-    const backupData = {
-      version: 4,
-      shopId: currentShopId,
-      exportDate: new Date().toISOString(),
-      shopSettings: settings,
-      products,
-      debts,
-      sales,
-      purchases,
-    };
     const workbook = [
       { name: 'المنتجات', rows: [
         ['معرّف المنتج','اسم المنتج','التصنيف','سعر البيع','تكلفة الوحدة','الكمية','حد التنبيه','الباركود','الوحدة'],
