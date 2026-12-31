@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { invoiceDebtInfo } from '../lib/ops';
 import { PlusCircle, Clock, CheckCircle, Search, Ban, Printer, Banknote, CreditCard, ArrowDownRight, User } from 'lucide-react';
 import { Product, DebtCustomer, Sale } from '../types';
@@ -31,14 +31,6 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
   onVoidSale,
   onViewReceipt,
 }) => {
-  // Live current time display to show the seller that the timestamp is tracked automatically
-  const [currentTime, setCurrentTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
   // Form inputs
   const [productInput, setProductInput] = useState('');
   const [quantity, setQuantity] = useState<number>(1);
@@ -162,14 +154,6 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
   return (
     <div id="record-sale-view" className="space-y-6 animate-in fade-in duration-200">
       
-      {/* Minimal timestamp in the page corner */}
-      <div className="flex justify-end -mb-3">
-        <div className="text-xs text-slate-500 font-medium text-left" dir="rtl">
-          <span>{currentTime.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' })}</span>
-          <span className="mx-2 text-slate-300">•</span>
-          <span className="font-mono tabular-nums">{currentTime.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span>
-        </div>
-      </div>
 
       {/* Success Notification Toast */}
       {successToast && (
