@@ -557,6 +557,7 @@ export default function App() {
         {activeTab === 'inventory' && (
           <Inventory
             products={products}
+            purchases={purchases}
             currency={settings.currency}
             onAddProduct={handleAddProduct}
             onUpdateProduct={handleUpdateProduct}
