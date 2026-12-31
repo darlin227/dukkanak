@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">دكانك</title>
+  <rect width="128" height="128" rx="30" fill="#126B55"/>
+  <path d="M25 50 34 29h60l9 21" fill="#E7F5EF"/>
+  <path d="M23 49h82v12a10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1-10 10 10 10 0 0 1-10-10Z" fill="#fff"/>
+  <path d="M31 71h66v34H31z" fill="#fff"/>
+  <path d="M54 83h20v22H54z" rx="3" fill="#126B55"/>
+  <path d="M31 71h66" stroke="#D6EDE4" stroke-width="3"/>
+</svg>
