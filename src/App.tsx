@@ -557,26 +557,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Professional Clean Footer */}
-      <footer className="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500 hidden sm:block">
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
-          <span className="font-bold text-slate-700">
-            {settings.shopName} • نظام إدارة المبيعات والديون والمخزون
-          </span>
-          <div className="flex items-center gap-3">
-            <span className="text-slate-400">
-              الدكان الحالي: <strong className="text-slate-700">{activeAccount?.username}</strong>
-            </span>
-            <button
-              onClick={handleLogout}
-              className="text-emerald-700 font-bold hover:underline"
-            >
-              تسجيل الخروج
-            </button>
-          </div>
-        </div>
-      </footer>
-
       {/* Global Modals */}
       <ReceiptModal
         sale={selectedReceiptSale}
