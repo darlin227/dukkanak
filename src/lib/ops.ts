@@ -20,6 +20,7 @@ export interface ShopState {
   products: Product[];
   debts: DebtCustomer[];
   sales: Sale[];
+  purchases: PurchaseRecord[];
 }
 
 export const EMPTY_SETTINGS: ShopSettings = { shopName: 'دكانتك', currency: 'د.ج', phone: '', address: '' };
@@ -29,6 +30,7 @@ export const emptyState = (): ShopState => ({
   products: [],
   debts: [],
   sales: [],
+  purchases: [],
 });
 
 export interface PurchaseRecord {
@@ -38,6 +40,7 @@ export interface PurchaseRecord {
   quantity: number;
   costPrice: number;
   note?: string;
+  timestamp?: string;
 }
 
 export type ProductEditableFields = Partial<
@@ -163,12 +166,14 @@ export function applyOp(state: ShopState, op: Op): ShopState {
 
     case 'purchase_create': {
       const pu = op.purchase;
-      return mapProduct(state, pu.productId, (p) => ({
+      const updated = mapProduct(state, pu.productId, (p) => ({
         ...p,
         quantity: p.quantity + pu.quantity,
         costPrice: pu.costPrice > 0 ? pu.costPrice : p.costPrice,
         updatedAt: op.ts,
       }));
+      if (updated === state || state.purchases.some((item) => item.id === pu.id)) return updated;
+      return { ...updated, purchases: [{ ...pu, timestamp: op.ts }, ...updated.purchases] };
     }
 
     case 'sale_create': {
