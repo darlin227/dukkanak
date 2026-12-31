@@ -169,9 +169,6 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
             <ShoppingBag className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-              تسجيل عملية بيع جديدة
-            </h2>
           </div>
         </div>
 
