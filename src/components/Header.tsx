@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Package, BookOpen, Settings, PenLine, FileText, LogOut, Share2 } from 'lucide-react';
+import { ShoppingCart, Package, BookOpen, Settings, PenLine, FileText } from 'lucide-react';
 import { ActiveTab, ShopSettings, ShopAccount } from '../types';
 import { ConnectionBadge } from './ConnectionBadge';
 import { SyncStatus } from '../lib/syncEngine';
@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
             {menuOpen && (
               <div className="absolute left-0 top-full mt-2 w-48 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg z-50">
                 <button id="share-app-btn" type="button" onClick={() => { setMenuOpen(false); onOpenShare(); }} className="w-full rounded-lg px-3 py-2.5 text-right text-sm text-slate-700 hover:bg-slate-50 transition-colors">مشاركة الدكان</button>
-                <button id="logout-btn" type="button" onClick={() => { setMenuOpen(false); onLogout(); }} className="w-full rounded-lg px-3 py-2.5 text-right text-sm text-slate-700 hover:bg-slate-50 transition-colors">تسجيل الدخول / الخروج</button>
+                <button id="logout-btn" type="button" onClick={() => { setMenuOpen(false); onLogout(); }} className="w-full rounded-lg px-3 py-2.5 text-right text-sm text-slate-700 hover:bg-slate-50 transition-colors">تسجيل الخروج</button>
                 <button id="open-settings-btn" type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="w-full rounded-lg px-3 py-2.5 text-right text-sm text-slate-700 hover:bg-slate-50 transition-colors">إعدادات الدكان</button>
               </div>
             )}
