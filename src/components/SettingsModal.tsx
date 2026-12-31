@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Settings, Save, Download, Upload, Lock, Check, KeyRound, AlertCircle } from 'lucide-react';
+import { Settings, Save, Download, Upload, Lock, Check, KeyRound, AlertCircle, Sun, Moon } from 'lucide-react';
 import { ShopSettings, ShopAccount } from '../types';
 
 interface SettingsModalProps {
@@ -86,6 +86,23 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             ✕
           </button>
         </div>
+
+        <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h4 className="text-sm font-bold text-slate-800">مظهر التطبيق</h4>
+              <p className="text-xs text-slate-500 mt-1">اختاري الوضع المريح لك، وسيتم حفظ اختيارك على هذا الجهاز.</p>
+            </div>
+            <div className="flex items-center gap-1 rounded-xl bg-white border border-slate-200 p-1">
+              <button type="button" onClick={() => onThemeChange('light')} aria-pressed={theme === 'light'} className={`px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 ${theme === 'light' ? 'bg-[#356b82] text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+                <Sun className="w-4 h-4" /> فاتح
+              </button>
+              <button type="button" onClick={() => onThemeChange('dark')} aria-pressed={theme === 'dark'} className={`px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 ${theme === 'dark' ? 'bg-[#356b82] text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
+                <Moon className="w-4 h-4" /> ليلي
+              </button>
+            </div>
+          </div>
+        </section>
 
         {/* Shop Settings Form */}
         <form onSubmit={handleSubmit} className="space-y-3">
