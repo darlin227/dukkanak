@@ -172,9 +172,6 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
             <h2 className="text-lg sm:text-xl font-bold text-slate-900">
               تسجيل عملية بيع جديدة
             </h2>
-            <p className="text-xs text-slate-500">
-              اكتب اسم المنتج والكمية وسيقوم النظام بحفظ التاريخ والتوقيت والخصم تلقائياً
-            </p>
           </div>
         </div>
 
