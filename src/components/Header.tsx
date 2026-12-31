@@ -8,6 +8,8 @@ interface HeaderProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
   settings: ShopSettings;
+  theme: 'light' | 'dark';
+  onThemeChange: (theme: 'light' | 'dark') => void;
   currentAccount: ShopAccount | null;
   onOpenSettings: () => void;
   onLogout: () => void;
@@ -23,6 +25,8 @@ export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
   settings,
+  theme,
+  onThemeChange,
   currentAccount,
   onOpenSettings,
   onLogout,
