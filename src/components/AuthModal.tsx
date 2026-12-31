@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Store, Lock, User, ArrowRight, ShieldCheck, PlusCircle, Check, AlertCircle } from 'lucide-react';
+import { Lock, User, ArrowRight, ShieldCheck, PlusCircle, AlertCircle } from 'lucide-react';
 import { MIN_PASSWORD_LENGTH } from '../lib/auth';
 
 interface AuthModalProps {
@@ -87,14 +87,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-150 space-y-6">
+      <div className="bg-white w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200 animate-in zoom-in-95 duration-150 space-y-6">
         
         {/* Top Header */}
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-emerald-950/20">
-              <Store className="w-6 h-6" />
-            </div>
+            <img src="/logo.svg" alt="شعار دكانك" className="w-12 h-12 rounded-2xl shadow-sm" />
             <div>
               <h2 className="text-xl font-black text-slate-900 tracking-tight">
                 {mode === 'login' ? 'تسجيل الدخول إلى دكانك' : 'إنشاء حساب دكانة جديدة'}
