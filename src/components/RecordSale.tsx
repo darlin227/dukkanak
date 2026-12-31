@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { invoiceDebtInfo } from '../lib/ops';
-import { PlusCircle, Clock, CheckCircle, Search, Ban, Printer, Banknote, CreditCard, ShoppingBag, ArrowDownRight, User } from 'lucide-react';
+import { PlusCircle, Clock, CheckCircle, Search, Ban, Printer, Banknote, CreditCard, ArrowDownRight, User } from 'lucide-react';
 import { Product, DebtCustomer, Sale } from '../types';
 
 interface RecordSaleProps {
@@ -162,25 +162,12 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
   return (
     <div id="record-sale-view" className="space-y-6 animate-in fade-in duration-200">
       
-      {/* Auto Timestamp & Fast Header Banner */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-black">
-            <ShoppingBag className="w-6 h-6" />
-          </div>
-          <div>
-          </div>
-        </div>
-
-        {/* Live Auto-Timestamp Pill */}
-        <div className="flex items-center gap-2 bg-sky-50/90 border border-sky-200/80 px-4 py-2.5 rounded-2xl text-sky-900 shrink-0">
-          <Clock className="w-4 h-4 text-sky-600 animate-pulse" />
-          <div className="text-right">
-            <span className="text-[10px] font-semibold text-slate-600 block">التاريخ والوقت المسجل تلقائياً:</span>
-            <span className="text-xs sm:text-sm font-semibold font-mono">
-              {currentTime.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' })} • {currentTime.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-            </span>
-          </div>
+      {/* Minimal timestamp in the page corner */}
+      <div className="flex justify-end -mb-3">
+        <div className="text-xs text-slate-500 font-medium text-left" dir="rtl">
+          <span>{currentTime.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' })}</span>
+          <span className="mx-2 text-slate-300">•</span>
+          <span className="font-mono tabular-nums">{currentTime.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span>
         </div>
       </div>
 
