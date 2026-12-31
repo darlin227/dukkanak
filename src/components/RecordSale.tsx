@@ -42,7 +42,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
   // Form inputs
   const [productInput, setProductInput] = useState('');
   const [quantity, setQuantity] = useState<number>(1);
-  const [unitPrice, setUnitPrice] = useState<string>('');
+  const [totalAmountInput, setTotalAmountInput] = useState<string>('');
   const [paymentType, setPaymentType] = useState<'cash' | 'debt'>('cash');
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>('');
   const [newCustomerName, setNewCustomerName] = useState<string>('');
@@ -65,12 +65,17 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
   // Handle selecting a product from suggestions or typing
   const handleSelectProduct = (p: Product) => {
     setProductInput(p.name);
-    setUnitPrice(p.price.toString());
+    setTotalAmountInput((p.price * quantity).toString());
   };
 
   // Total price calculation
-  const parsedPrice = parseFloat(unitPrice) || 0;
-  const totalAmount = quantity * parsedPrice;
+  const totalAmount = parseFloat(totalAmountInput) || 0;
+  const parsedPrice = quantity > 0 ? totalAmount / quantity : 0;
+  const updateQuantity = (nextQuantity: number) => {
+    const currentUnitPrice = quantity > 0 ? totalAmount / quantity : 0;
+    setQuantity(nextQuantity);
+    if (totalAmountInput !== '') setTotalAmountInput((currentUnitPrice * nextQuantity).toString());
+  };
 
   // Form submission
   const handleSubmit = (e: React.FormEvent) => {
@@ -86,7 +91,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
       return;
     }
 
-    if (parsedPrice < 0) {
+    if (totalAmount < 0) {
       alert('الرجاء إدخال سعر صحيح');
       return;
     }
@@ -127,7 +132,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
     // Reset fields for next fast entry
     setProductInput('');
     setQuantity(1);
-    setUnitPrice('');
+    setTotalAmountInput('');
     setNotes('');
     setPaymentType('cash');
     setSelectedCustomerId('');
@@ -160,11 +165,11 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
       {/* Auto Timestamp & Fast Header Banner */}
       <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black">
+          <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-black">
             <ShoppingBag className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-slate-900">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900">
               تسجيل عملية بيع جديدة
             </h2>
             <p className="text-xs text-slate-500">
@@ -174,11 +179,11 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
         </div>
 
         {/* Live Auto-Timestamp Pill */}
-        <div className="flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/80 px-4 py-2.5 rounded-2xl text-emerald-900 shrink-0">
-          <Clock className="w-4 h-4 text-emerald-600 animate-pulse" />
+        <div className="flex items-center gap-2 bg-sky-50/90 border border-sky-200/80 px-4 py-2.5 rounded-2xl text-sky-900 shrink-0">
+          <Clock className="w-4 h-4 text-sky-600 animate-pulse" />
           <div className="text-right">
-            <span className="text-[10px] font-bold text-emerald-700 block">التاريخ والوقت المسجل تلقائياً:</span>
-            <span className="text-xs sm:text-sm font-black font-mono">
+            <span className="text-[10px] font-semibold text-slate-600 block">التاريخ والوقت المسجل تلقائياً:</span>
+            <span className="text-xs sm:text-sm font-semibold font-mono">
               {currentTime.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' })} • {currentTime.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
             </span>
           </div>
@@ -187,8 +192,8 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
 
       {/* Success Notification Toast */}
       {successToast && (
-        <div className="p-3.5 bg-emerald-600 text-white rounded-2xl shadow-md flex items-center gap-2 text-sm font-bold animate-in slide-in-from-top duration-200">
-          <CheckCircle className="w-5 h-5 text-emerald-200" />
+        <div className="p-3.5 bg-sky-600 text-white rounded-2xl shadow-md flex items-center gap-2 text-sm font-bold animate-in slide-in-from-top duration-200">
+          <CheckCircle className="w-5 h-5 text-sky-200" />
           <span>{successToast}</span>
         </div>
       )}
@@ -203,9 +208,9 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
             {/* Product Name (with quick autocomplete list) - 6 cols */}
             <div className="md:col-span-6 space-y-1.5">
               <label className="text-xs sm:text-sm font-bold text-slate-800 flex items-center justify-between">
-                <span>اسم المنتج المباع *</span>
+                <span>اسم المنتج المباع</span>
                 {matchedProduct && (
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
                     متوفر بالمخزن: {matchedProduct.quantity} {matchedProduct.unit}
                   </span>
                 )}
@@ -224,11 +229,11 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                       (p) => p.name.trim().toLowerCase() === e.target.value.trim().toLowerCase()
                     );
                     if (match) {
-                      setUnitPrice(match.price.toString());
+                      setTotalAmountInput((match.price * quantity).toString());
                     }
                   }}
                   
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 focus:bg-white transition-all"
+                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-sky-500 focus:outline-none bg-slate-50 focus:bg-white transition-all"
                 />
 
                 <datalist id="inventory-suggestions">
@@ -259,12 +264,12 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
             {/* Quantity - 3 cols */}
             <div className="md:col-span-3 space-y-1.5">
               <label className="text-xs sm:text-sm font-bold text-slate-800 block">
-                الكمية المباعة *
+                الكمية المباعة
               </label>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  onClick={() => updateQuantity(Math.max(1, quantity - 1))}
                   className="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700 flex items-center justify-center text-lg active:scale-95 transition-all"
                 >
                   -
@@ -276,12 +281,12 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                   step="any"
                   required
                   value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, parseFloat(e.target.value) || 1))}
-                  className="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 text-center font-black text-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  onChange={(e) => updateQuantity(Math.max(1, parseFloat(e.target.value) || 1))}
+                  className="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 text-center font-black text-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"
                 />
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
+                  onClick={() => updateQuantity(quantity + 1)}
                   className="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700 flex items-center justify-center text-lg active:scale-95 transition-all"
                 >
                   +
@@ -294,10 +299,10 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                   <button
                     key={num}
                     type="button"
-                    onClick={() => setQuantity(num)}
+                    onClick={() => updateQuantity(num)}
                     className={`text-[10px] px-2 py-0.5 rounded-md font-bold transition-colors ${
                       quantity === num
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-sky-600 text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -307,10 +312,10 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
               </div>
             </div>
 
-            {/* Unit Price & Total - 3 cols */}
+            {/* Total sale amount - 3 cols */}
             <div className="md:col-span-3 space-y-1.5">
               <label className="text-xs sm:text-sm font-bold text-slate-800 block">
-                سعر الحبة / الوحدة ({currency}) *
+                المجموع ({currency})
               </label>
               <input
                 id="record-price-input"
@@ -318,14 +323,10 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                 min="0"
                 step="any"
                 required
-                value={unitPrice}
-                onChange={(e) => setUnitPrice(e.target.value)}
-                
-                className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-base font-black text-emerald-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                value={totalAmountInput}
+                onChange={(e) => setTotalAmountInput(e.target.value)}
+                className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-base font-bold text-slate-800 focus:ring-2 focus:ring-sky-500 focus:outline-none"
               />
-              <div className="text-left text-xs font-bold text-slate-500">
-                المجموع: <strong className="text-sm font-black text-slate-900">{totalAmount.toLocaleString()} {currency}</strong>
-              </div>
             </div>
 
           </div>
@@ -342,7 +343,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                   onClick={() => setPaymentType('cash')}
                   className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all ${
                     paymentType === 'cash'
-                      ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-600/30'
+                      ? 'bg-sky-600 text-white shadow-sm ring-2 ring-sky-600/30'
                       : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -380,7 +381,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                       setSelectedCustomerId(e.target.value);
                       if (e.target.value) setNewCustomerName('');
                     }}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none"
                   >
                     <option value="">-- اختر من الزبائن المسجلين ({debts.length}) --</option>
                     {debts.map((c) => (
@@ -402,7 +403,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                     disabled={!!selectedCustomerId}
                     onChange={(e) => setNewCustomerName(e.target.value)}
                     
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400"
                   />
                 </div>
               </div>
@@ -417,7 +418,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"
               />
             </div>
 
@@ -426,7 +427,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
               id="submit-record-sale-btn"
               className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-slate-900 hover:bg-black text-white text-sm font-black shadow-md shadow-slate-950/20 flex items-center justify-center gap-2 active:scale-95 transition-all"
             >
-              <PlusCircle className="w-5 h-5 text-emerald-400" />
+              <PlusCircle className="w-5 h-5 text-sky-400" />
               <span>تسجيل وحفظ البيع فوراً</span>
             </button>
           </div>
@@ -445,11 +446,11 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <span className="text-xs font-bold text-emerald-700 block">مبيعات نقدية (كاش في الدرج)</span>
-          <span className="text-xl font-black text-emerald-700">
-            {todayCashAmount.toLocaleString()} <span className="text-xs font-bold text-emerald-600">{currency}</span>
+          <span className="text-xs font-bold text-sky-700 block">مبيعات نقدية (كاش في الدرج)</span>
+          <span className="text-xl font-black text-sky-700">
+            {todayCashAmount.toLocaleString()} <span className="text-xs font-bold text-sky-600">{currency}</span>
           </span>
-          <span className="text-[11px] text-emerald-600 block mt-1">مدفوعة نقداً فوراً</span>
+          <span className="text-[11px] text-sky-600 block mt-1">مدفوعة نقداً فوراً</span>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -466,7 +467,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100">
           <div>
             <h3 className="font-black text-base text-slate-900 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-emerald-600" />
+              <Clock className="w-4 h-4 text-sky-600" />
               <span>سجل المبيعات المسجلة (مرتبة حسب الأحدث)</span>
             </h3>
             <p className="text-xs text-slate-500">
@@ -482,7 +483,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
               value={salesSearch}
               onChange={(e) => setSalesSearch(e.target.value)}
               
-              className="w-full pr-9 pl-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full pr-9 pl-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
           </div>
         </div>
@@ -530,7 +531,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                       {sale.items.map((it, idx) => (
                         <div key={idx} className={`font-bold text-slate-900 text-xs sm:text-sm ${sale.status === 'void' ? 'line-through' : ''}`}>
                           {it.productName}{' '}
-                          <span className="text-emerald-700 font-black">
+                          <span className="text-sky-700 font-black">
                             ({it.quantity} × {it.unitPrice} {currency})
                           </span>
                         </div>
@@ -550,7 +551,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                       <span
                         className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg ${
                           sale.paymentType === 'cash'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-sky-100 text-sky-800'
                             : 'bg-rose-100 text-rose-800'
                         }`}
                       >
