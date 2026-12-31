@@ -33,6 +33,8 @@ export const Inventory: React.FC<InventoryProps> = ({
   const [stockFilter, setStockFilter] = useState<'all' | 'low' | 'out'>('all');
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formImage, setFormImage] = useState<Blob | null>(null);
+  const [costEntryMode, setCostEntryMode] = useState<'unit' | 'batch'>('unit');
+  const [totalPurchaseCost, setTotalPurchaseCost] = useState('');
   const [isPurchaseOpen, setIsPurchaseOpen] = useState(false);
   const [isScanOpen, setIsScanOpen] = useState(false);
 
@@ -78,6 +80,8 @@ export const Inventory: React.FC<InventoryProps> = ({
   const handleStartEdit = (product: Product) => {
     setEditingProduct(product);
     setFormImage(null);
+    setCostEntryMode('unit');
+    setTotalPurchaseCost('');
     setFormData({
       name: product.name,
       category: product.category || 'عام',
@@ -94,6 +98,8 @@ export const Inventory: React.FC<InventoryProps> = ({
   const handleStartAdd = () => {
     setEditingProduct(null);
     setFormImage(null);
+    setCostEntryMode('unit');
+    setTotalPurchaseCost('');
     setFormData({
       name: '',
       category: 'مواد أساسية',
@@ -115,8 +121,17 @@ export const Inventory: React.FC<InventoryProps> = ({
     }
 
     const price = parseFloat(formData.price) || 0;
-    const costPrice = parseFloat(formData.costPrice) || 0;
     const quantity = parseInt(formData.quantity) || 0;
+    const enteredCost = costEntryMode === 'batch' && !editingProduct
+      ? parseFloat(totalPurchaseCost) || 0
+      : parseFloat(formData.costPrice) || 0;
+    if (costEntryMode === 'batch' && !editingProduct && enteredCost > 0 && quantity <= 0) {
+      alert('أدخل عدد القطع في الكمية حتى يتم حساب تكلفة القطعة الواحدة.');
+      return;
+    }
+    const costPrice = costEntryMode === 'batch' && !editingProduct && quantity > 0
+      ? Math.round((enteredCost / quantity) * 1000) / 1000
+      : enteredCost;
     const minQuantityAlert = parseInt(formData.minQuantityAlert) || 5;
 
     if (editingProduct) {
@@ -437,23 +452,56 @@ export const Inventory: React.FC<InventoryProps> = ({
                     step="any"
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                    
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">سعر الشراء (التكلفة) ({currency})</label>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">
+                    {editingProduct || costEntryMode === 'unit' ? `سعر شراء القطعة الواحدة (${currency})` : `إجمالي سعر شراء الكمية (${currency})`}
+                  </label>
                   <input
                     type="number"
                     min="0"
                     step="any"
-                    value={formData.costPrice}
-                    onChange={(e) => setFormData({ ...formData, costPrice: e.target.value })}
-                    
+                    value={editingProduct || costEntryMode === 'unit' ? formData.costPrice : totalPurchaseCost}
+                    onChange={(e) => editingProduct || costEntryMode === 'unit'
+                      ? setFormData({ ...formData, costPrice: e.target.value })
+                      : setTotalPurchaseCost(e.target.value)}
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
               </div>
+              {!editingProduct && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+                  <div className="text-xs font-bold text-slate-700">طريقة إدخال تكلفة الشراء</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCostEntryMode('unit')}
+                      className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${costEntryMode === 'unit' ? 'bg-white text-slate-900 border border-slate-300 shadow-sm' : 'text-slate-500 hover:bg-white'}`}
+                    >
+                      سعر القطعة
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCostEntryMode('batch')}
+                      className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${costEntryMode === 'batch' ? 'bg-white text-slate-900 border border-slate-300 shadow-sm' : 'text-slate-500 hover:bg-white'}`}
+                    >
+                      إجمالي الكمية
+                    </button>
+                  </div>
+                  {costEntryMode === 'batch' && (
+                    <div className="text-xs text-slate-600 leading-relaxed">
+                      أدخل عدد القطع في خانة «الكمية المتوفرة حالياً» وإجمالي ما دفعته في خانة تكلفة الشراء. سيحسب النظام تكلفة القطعة تلقائياً.
+                      {parseInt(formData.quantity) > 0 && parseFloat(totalPurchaseCost) >= 0 && totalPurchaseCost !== '' && (
+                        <div className="mt-2 font-bold text-emerald-700">
+                          تكلفة القطعة الواحدة: {(Math.round((parseFloat(totalPurchaseCost) / parseInt(formData.quantity)) * 1000) / 1000).toLocaleString()} {currency}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
