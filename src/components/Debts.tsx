@@ -189,7 +189,7 @@ export const Debts: React.FC<DebtsProps> = ({
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="⚡ بحث فوري باسم الزبون أو الهاتف..."
+              
               className="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
             {searchTerm && (
@@ -515,7 +515,7 @@ export const Debts: React.FC<DebtsProps> = ({
                   required
                   value={newCustName}
                   onChange={(e) => setNewCustName(e.target.value)}
-                  placeholder="مثال: الحاج مصطفى أو أبو خالد"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -526,7 +526,7 @@ export const Debts: React.FC<DebtsProps> = ({
                   type="tel"
                   value={newCustPhone}
                   onChange={(e) => setNewCustPhone(e.target.value)}
-                  placeholder="05XXXXXXXX"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none text-left dir-ltr"
                 />
               </div>
@@ -541,7 +541,7 @@ export const Debts: React.FC<DebtsProps> = ({
                   step="any"
                   value={newCustInitialDebt}
                   onChange={(e) => setNewCustInitialDebt(e.target.value)}
-                  placeholder="0.00"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-rose-600 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -552,7 +552,7 @@ export const Debts: React.FC<DebtsProps> = ({
                   type="text"
                   value={newCustNotes}
                   onChange={(e) => setNewCustNotes(e.target.value)}
-                  placeholder="مثال: يسدد أول كل شهر / الورشة المجاورة"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -619,7 +619,7 @@ export const Debts: React.FC<DebtsProps> = ({
                   type="text"
                   value={actionNote}
                   onChange={(e) => setActionNote(e.target.value)}
-                  placeholder="تسديد دفعة نقدية"
+                  
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -686,7 +686,7 @@ export const Debts: React.FC<DebtsProps> = ({
                   type="text"
                   value={actionNote}
                   onChange={(e) => setActionNote(e.target.value)}
-                  placeholder="مشتريات إضافية أو سلفة"
+                  
                   className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>

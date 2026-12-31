@@ -227,7 +227,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                       setUnitPrice(match.price.toString());
                     }
                   }}
-                  placeholder="اكتب اسم المنتج أو اختره (مثال: حليب، خبز، سكر...)"
+                  
                   className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-slate-50 focus:bg-white transition-all"
                 />
 
@@ -320,7 +320,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                 required
                 value={unitPrice}
                 onChange={(e) => setUnitPrice(e.target.value)}
-                placeholder="0.00"
+                
                 className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-base font-black text-emerald-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
               <div className="text-left text-xs font-bold text-slate-500">
@@ -401,7 +401,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                     value={newCustomerName}
                     disabled={!!selectedCustomerId}
                     onChange={(e) => setNewCustomerName(e.target.value)}
-                    placeholder="مثال: الأخ مراد"
+                    
                     className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400"
                   />
                 </div>
@@ -416,7 +416,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="ملاحظة اختيارية عن العملية..."
+                
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
@@ -481,7 +481,7 @@ export const RecordSale: React.FC<RecordSaleProps> = ({
               type="text"
               value={salesSearch}
               onChange={(e) => setSalesSearch(e.target.value)}
-              placeholder="بحث بالمنتج أو الزبون..."
+              
               className="w-full pr-9 pl-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>

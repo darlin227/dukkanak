@@ -182,7 +182,7 @@ export const Inventory: React.FC<InventoryProps> = ({
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="ابحث باسم المنتج أو التصنيف أو الباركود..."
+            
             className="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -399,7 +399,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="مثال: حليب المراعي 1 لتر"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -411,7 +411,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                     type="text"
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    placeholder="ألبان، معلبات، مخبوزات..."
+                    
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
@@ -421,7 +421,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                     type="text"
                     value={formData.unit}
                     onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                    placeholder="قطعة، كيس، قارورة، كغ..."
+                    
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
@@ -437,7 +437,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                     step="any"
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                    placeholder="0.00"
+                    
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
@@ -449,7 +449,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                     step="any"
                     value={formData.costPrice}
                     onChange={(e) => setFormData({ ...formData, costPrice: e.target.value })}
-                    placeholder="0.00"
+                    
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
@@ -462,7 +462,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                     type="number"
                     value={formData.quantity}
                     onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                    placeholder="10"
+                    
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
@@ -473,7 +473,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                     min="1"
                     value={formData.minQuantityAlert}
                     onChange={(e) => setFormData({ ...formData, minQuantityAlert: e.target.value })}
-                    placeholder="5"
+                    
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                 </div>
@@ -486,7 +486,7 @@ export const Inventory: React.FC<InventoryProps> = ({
                     type="text"
                     value={formData.barcode}
                     onChange={(e) => setFormData({ ...formData, barcode: e.target.value })}
-                    placeholder="مثال: 6130001 أو امسح الباركود"
+                    
                     className="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
                   <button

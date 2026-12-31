@@ -162,7 +162,7 @@ export const POS: React.FC<POSProps> = ({
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="🔍 ابحث بالاسم أو الباركود (مثال: حليب، سكر، خبز)..."
+              
               className="w-full pr-11 pl-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
             />
             {searchTerm && (
@@ -471,7 +471,7 @@ export const POS: React.FC<POSProps> = ({
                   value={newCustomerName}
                   disabled={Boolean(selectedCustomerId)}
                   onChange={(e) => setNewCustomerName(e.target.value)}
-                  placeholder="مثال: يوسف المقاول أو أم محمد"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none disabled:bg-slate-100"
                 />
               </div>
@@ -485,7 +485,7 @@ export const POS: React.FC<POSProps> = ({
                   value={newCustomerPhone}
                   disabled={Boolean(selectedCustomerId)}
                   onChange={(e) => setNewCustomerPhone(e.target.value)}
-                  placeholder="05XXXXXXXX"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none disabled:bg-slate-100 text-left dir-ltr"
                 />
               </div>
@@ -498,7 +498,7 @@ export const POS: React.FC<POSProps> = ({
                   type="text"
                   value={saleNote}
                   onChange={(e) => setSaleNote(e.target.value)}
-                  placeholder="مثال: مشتريات منزلية بالآجل"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>

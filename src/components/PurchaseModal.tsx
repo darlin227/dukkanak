@@ -165,7 +165,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
                   setQuery(e.target.value);
                   setCandidates(null);
                 }}
-                placeholder="ابحث باسم المنتج أو الباركود..."
+                
                 className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
@@ -261,7 +261,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
                   autoFocus
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
-                  placeholder="0"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -275,7 +275,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
                   required
                   value={costPrice}
                   onChange={(e) => setCostPrice(e.target.value)}
-                  placeholder="0.00"
+                  
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -287,7 +287,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="مثال: من المورد أبو أحمد"
+                
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>

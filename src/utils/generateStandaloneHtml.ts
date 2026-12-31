@@ -143,7 +143,7 @@ export function generateStandaloneHtml(shopName: string, currency: string): stri
         <!-- Products selection -->
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex gap-2">
-            <input type="text" id="pos-search" oninput="renderPosProducts()" placeholder="🔍 ابحث عن منتج بالاسم أو الباركود..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="text" id="pos-search" oninput="renderPosProducts()"  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
           </div>
           <div id="pos-products-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[550px] overflow-y-auto p-1"></div>
         </div>
@@ -179,7 +179,7 @@ export function generateStandaloneHtml(shopName: string, currency: string): stri
     <!-- 3. PRODUCTS & INVENTORY -->
     <section id="view-products" class="view-panel hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <input type="text" id="inventory-search" oninput="renderInventory()" placeholder="🔍 ابحث في المخزن باسم السلعة أو التصنيف..." class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <input type="text" id="inventory-search" oninput="renderInventory()"  class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-emerald-500">
         <button onclick="openAddProductModal()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm flex items-center justify-center gap-2 shrink-0">
           ➕ إضافة منتج جديد
         </button>
@@ -207,7 +207,7 @@ export function generateStandaloneHtml(shopName: string, currency: string): stri
     <!-- 4. DEBTS LEDGER -->
     <section id="view-debts" class="view-panel hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <input type="text" id="debt-search" oninput="renderDebtsList()" placeholder="⚡ بحث سريع وفوري باسم الزبون أو الهاتف..." class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <input type="text" id="debt-search" oninput="renderDebtsList()"  class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-emerald-500">
         <button onclick="openAddCustomerModal()" class="px-5 py-2.5 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-sm shadow-sm flex items-center justify-center gap-2 shrink-0">
           👤 تسجيل زبون أو دين جديد
         </button>
@@ -289,11 +289,11 @@ export function generateStandaloneHtml(shopName: string, currency: string): stri
       <div class="space-y-3">
         <div>
           <label class="text-xs font-bold text-slate-600 block mb-1">اسم الزبون الكامل</label>
-          <input type="text" id="cm-name" placeholder="مثال: أحمد مصطفى" class="w-full px-3 py-2 border rounded-xl text-sm">
+          <input type="text" id="cm-name"  class="w-full px-3 py-2 border rounded-xl text-sm">
         </div>
         <div>
           <label class="text-xs font-bold text-slate-600 block mb-1">رقم الهاتف (اختياري للتذكير)</label>
-          <input type="tel" id="cm-phone" placeholder="05XXXXXXXX" class="w-full px-3 py-2 border rounded-xl text-sm">
+          <input type="tel" id="cm-phone"  class="w-full px-3 py-2 border rounded-xl text-sm">
         </div>
         <div>
           <label class="text-xs font-bold text-slate-600 block mb-1">مبلغ الدين الابتدائي إن وجد (${currency})</label>
@@ -301,7 +301,7 @@ export function generateStandaloneHtml(shopName: string, currency: string): stri
         </div>
         <div>
           <label class="text-xs font-bold text-slate-600 block mb-1">ملاحظات</label>
-          <input type="text" id="cm-notes" placeholder="ملاحظة عن الزبون" class="w-full px-3 py-2 border rounded-xl text-sm">
+          <input type="text" id="cm-notes"  class="w-full px-3 py-2 border rounded-xl text-sm">
         </div>
       </div>
       <div class="flex gap-2 justify-end pt-3">
@@ -324,15 +324,15 @@ export function generateStandaloneHtml(shopName: string, currency: string): stri
           <select id="dcm-customer-select" class="w-full px-3 py-2 border rounded-xl text-sm mb-2" onchange="handleDebtSelectChange()">
             <option value="">-- اختر زبوناً مسجلاً مسبقاً --</option>
           </select>
-          <input type="text" id="dcm-new-name" placeholder="أو اكتب اسم زبون جديد فوراً" class="w-full px-3 py-2 border rounded-xl text-sm">
+          <input type="text" id="dcm-new-name"  class="w-full px-3 py-2 border rounded-xl text-sm">
         </div>
         <div>
           <label class="text-xs font-bold text-slate-600 block mb-1">رقم الهاتف (إذا كان جديداً)</label>
-          <input type="tel" id="dcm-phone" placeholder="05XXXXXXXX" class="w-full px-3 py-2 border rounded-xl text-sm">
+          <input type="tel" id="dcm-phone"  class="w-full px-3 py-2 border rounded-xl text-sm">
         </div>
         <div>
           <label class="text-xs font-bold text-slate-600 block mb-1">ملاحظة الفاتورة</label>
-          <input type="text" id="dcm-note" placeholder="مشتريات بقالة بالآجل" class="w-full px-3 py-2 border rounded-xl text-sm">
+          <input type="text" id="dcm-note"  class="w-full px-3 py-2 border rounded-xl text-sm">
         </div>
       </div>
       <div class="flex gap-2 justify-end pt-3">
