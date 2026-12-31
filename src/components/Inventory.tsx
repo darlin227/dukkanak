@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Plus, Search, Edit3, Trash2, Package, AlertTriangle, CheckCircle, ArrowUpDown, Filter, Sparkles, ScanBarcode, ShoppingCart } from 'lucide-react';
 import { Product } from '../types';
+import { PurchaseRecord } from '../lib/ops';
 import { ProductImage } from './ProductImage';
 import { ImagePicker } from './ImagePicker';
 import { BarcodeScanner } from './BarcodeScanner';
@@ -8,6 +9,7 @@ import { PurchaseModal } from './PurchaseModal';
 
 interface InventoryProps {
   products: Product[];
+  purchases: PurchaseRecord[];
   currency: string;
   onAddProduct: (product: Omit<Product, 'id' | 'updatedAt'>, image?: Blob | null) => void;
   onUpdateProduct: (product: Product, image?: Blob | null) => void;
@@ -20,6 +22,7 @@ interface InventoryProps {
 
 export const Inventory: React.FC<InventoryProps> = ({
   products,
+  purchases,
   currency,
   onAddProduct,
   onUpdateProduct,
@@ -256,6 +259,30 @@ export const Inventory: React.FC<InventoryProps> = ({
           <span>إضافة منتج جديد</span>
         </button>
       </div>
+
+      {/* Recent purchase history with automatic date and time */}
+      {purchases.length > 0 && (
+        <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-slate-800">سجل المشتريات</h3>
+            <span className="text-[11px] text-slate-400">{purchases.length} عملية</span>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {purchases.slice(0, 8).map((purchase) => (
+              <div key={purchase.id} className="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">{purchase.productName}</p>
+                  <p className="text-[11px] text-slate-500 mt-0.5">{purchase.quantity} قطعة · {purchase.costPrice.toLocaleString()} {currency} للوحدة</p>
+                </div>
+                <div className="text-left" dir="ltr">
+                  <p className="text-xs font-semibold text-slate-700 tabular-nums">{purchase.timestamp ? new Date(purchase.timestamp).toLocaleDateString('en-GB') : '—'}</p>
+                  <p className="text-[11px] text-slate-400 tabular-nums">{purchase.timestamp ? new Date(purchase.timestamp).toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}) : ''}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Products Table */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
