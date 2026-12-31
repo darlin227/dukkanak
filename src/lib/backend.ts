@@ -1,6 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js';
 import { DebtCustomer, DebtTransaction, Product, Sale, ShopSettings } from '../types';
-import { emptyState, EMPTY_SETTINGS, Op, ShopState } from './ops';
+import { emptyState, EMPTY_SETTINGS, Op, ShopState, PurchaseRecord } from './ops';
 import { Backend, SyncError } from './syncEngine';
 
 export const IMAGE_BUCKET = 'product-images';
@@ -58,11 +58,12 @@ export function createSupabaseBackend(sb: SupabaseClient, userId: string): Backe
 
     async fetchSnapshot(): Promise<ShopState> {
       try {
-        const [prodRows, custRows, txRows, saleRows, settingsRes] = await Promise.all([
+        const [prodRows, custRows, txRows, saleRows, purchaseRows, settingsRes] = await Promise.all([
           fetchAll(sb, 'products', (q) => q.eq('deleted', false).order('created_at', { ascending: false }).order('id')),
           fetchAll(sb, 'customers', (q) => q.eq('deleted', false).order('created_at', { ascending: false }).order('id')),
           fetchAll(sb, 'debt_transactions', (q) => q.order('created_at', { ascending: false }).order('seq', { ascending: false })),
           fetchAll(sb, 'sales', (q) => q.order('ts', { ascending: false }).order('id')),
+          fetchAll(sb, 'purchases', (q) => q.order('ts', { ascending: false }).order('id')),
           sb.from('shop_settings').select('*').eq('shop_id', userId).maybeSingle(),
         ]);
         if (settingsRes.error) throw classifyError(settingsRes.error, settingsRes.status);
@@ -126,12 +127,22 @@ export function createSupabaseBackend(sb: SupabaseClient, userId: string): Backe
           voidedAt: r.voided_at ?? undefined,
         }));
 
+        const purchases: PurchaseRecord[] = purchaseRows.map((r) => ({
+          id: r.id,
+          productId: r.product_id,
+          productName: r.product_name,
+          quantity: num(r.quantity),
+          costPrice: num(r.cost_price),
+          note: r.note ?? undefined,
+          timestamp: r.ts,
+        }));
+
         const s = settingsRes.data;
         const settings: ShopSettings = s
           ? { shopName: s.shop_name, currency: s.currency, phone: s.phone, address: s.address }
           : { ...EMPTY_SETTINGS };
 
-        return { ...emptyState(), settings, products, debts, sales };
+        return { ...emptyState(), settings, products, debts, sales, purchases };
       } catch (e) {
         if (e instanceof SyncError) throw e;
         throw classifyError(e);
