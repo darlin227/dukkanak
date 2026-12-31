@@ -6,6 +6,8 @@ interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
   settings: ShopSettings;
+  theme: 'light' | 'dark';
+  onThemeChange: (theme: 'light' | 'dark') => void;
   currentAccount: ShopAccount | null;
   onSaveSettings: (settings: ShopSettings) => void;
   onUpdatePassword: (newPassword: string) => Promise<{ ok: boolean; error?: string }>;
@@ -17,6 +19,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
   onClose,
   settings,
+  theme,
+  onThemeChange,
   currentAccount,
   onSaveSettings,
   onUpdatePassword,
