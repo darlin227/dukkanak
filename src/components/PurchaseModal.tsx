@@ -24,7 +24,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Product | null>(null);
   const [quantity, setQuantity] = useState('');
-  const [costPrice, setCostPrice] = useState('');
+  const [totalPurchase, setTotalPurchase] = useState('');
   const [note, setNote] = useState('');
   const [scanning, setScanning] = useState(false);
   const [message, setMessage] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(null);
@@ -42,7 +42,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
 
   const choose = (p: Product) => {
     setSelected(p);
-    setCostPrice(p.costPrice ? String(p.costPrice) : '');
+    setTotalPurchase('');
     setQuantity('');
     setNote('');
     setMessage(null);
@@ -106,20 +106,20 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
     e.preventDefault();
     if (!selected) return;
     const q = parseFloat(quantity);
-    const c = parseFloat(costPrice);
+    const total = parseFloat(totalPurchase);
     if (!q || q <= 0) {
       setMessage({ kind: 'error', text: 'الرجاء إدخال كمية صحيحة (أكبر من صفر).' });
       return;
     }
-    if (isNaN(c) || c < 0) {
-      setMessage({ kind: 'error', text: 'الرجاء إدخال سعر شراء صحيح.' });
+    if (isNaN(total) || total < 0) {
+      setMessage({ kind: 'error', text: 'الرجاء إدخال مجموع شراء صحيح.' });
       return;
     }
-    onRecordPurchase({ productId: selected.id, quantity: q, costPrice: c, note: note.trim() || undefined });
+    onRecordPurchase({ productId: selected.id, quantity: q, costPrice: total / q, note: note.trim() || undefined });
     setMessage({ kind: 'success', text: `تم تسجيل شراء ${q} ${selected.unit || 'قطعة'} من (${selected.name}) وتحديث المخزون.` });
     setSelected(null);
     setQuantity('');
-    setCostPrice('');
+    setTotalPurchase('');
     setNote('');
     setQuery('');
     setCandidates(null);
@@ -129,7 +129,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
     message?.kind === 'error'
       ? 'bg-rose-50 border-rose-200 text-rose-700'
       : message?.kind === 'success'
-      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+      ? 'bg-sky-50 border-sky-200 text-sky-800'
       : 'bg-sky-50 border-sky-200 text-sky-800';
 
   return (
@@ -166,7 +166,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
                   setCandidates(null);
                 }}
                 
-                className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
               />
             </div>
 
@@ -184,7 +184,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
                 type="button"
                 disabled={identifying}
                 onClick={() => photoRef.current?.click()}
-                className="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                className="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-sky-500 disabled:opacity-60 text-white text-xs font-bold flex items-center justify-center gap-1.5"
               >
                 <Camera className="w-4 h-4" />
                 <span>{identifying ? 'جاري التحليل...' : 'التعرف بالتصوير'}</span>
@@ -266,15 +266,15 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">سعر الشراء للوحدة ({currency}) *</label>
+                <label className="text-xs font-bold text-slate-700 block mb-1">المجموع ({currency}) *</label>
                 <input
-                  id="purchase-cost-input"
+                  id="purchase-total-input"
                   type="number"
                   min="0"
                   step="any"
                   required
-                  value={costPrice}
-                  onChange={(e) => setCostPrice(e.target.value)}
+                  value={totalPurchase}
+                  onChange={(e) => setTotalPurchase(e.target.value)}
                   
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
@@ -295,7 +295,7 @@ export const PurchaseModal: React.FC<PurchaseModalProps> = ({ products, currency
             <button
               id="confirm-purchase-btn"
               type="submit"
-              className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-md shadow-emerald-600/20 active:scale-95 transition-all"
+              className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-md shadow-sky-600/20 active:scale-95 transition-all"
             >
               تأكيد وتسجيل الشراء
             </button>
