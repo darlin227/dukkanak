@@ -209,7 +209,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             className="w-full px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-200 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>تحميل نسخة احتياطية (JSON)</span>
+            <span>تحميل نسخة احتياطية (Excel)</span>
           </button>
           <button
             id="open-restore-btn"
@@ -218,7 +218,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             className="w-full px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-200 transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
-            <span>استيراد منتجات وزبائن من نسخة احتياطية (إضافة فقط)</span>
+            <span>استيراد منتجات وزبائن من نسخة احتياطية (Excel أو JSON)</span>
           </button>
           <p className="text-[11px] text-slate-400">
             بياناتك محفوظة تلقائياً في السحابة وتظهر على كل الأجهزة. هذه النسخة للاحتفاظ بها عندك فقط.
